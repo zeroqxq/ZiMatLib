@@ -44,7 +44,6 @@ namespace zimat {
         matrix transpose() const;
         matrix operator+(const matrix & other) const;
         matrix operator-(const matrix & other) const;
-        matrix operator-() const;
         matrix operator*(const matrix & other) const;
         matrix operator*(const T& other) const;
         matrix operator/(const T& other) const;
@@ -53,17 +52,11 @@ namespace zimat {
         matrix& operator+=(const matrix& other);
         matrix& operator-=(const matrix& other);
         matrix& operator*=(const T& scalar);
-        matrix& swap_rows(size_t i, size_t j);
-        matrix& swap_cols(size_t i, size_t j);
 
         // bool methods
         bool empty() const;
         bool is_empty() const;
-
-        [[deprecated("Use is_zeros() instead")]]
-        bool zeroqxq() const; // ^_^
-        
-
+        bool zeroqxq() const; // ^_^ 
         bool is_zeros() const;
         bool is_square() const;
         bool is_identity() const;
@@ -74,18 +67,12 @@ namespace zimat {
 
         // statistic methods
         T sum() const;
-
-        [[deprecated("Use matrix.sum() instead")]]
         T sum(const matrix& matrix) const;
 
         T max() const;
-
-        [[deprecated("Use matrix.max() instead")]]
         T max(const matrix& matrix) const;
 
         T min() const;
-
-        [[deprecated("Use matrix.min() instead")]]
         T min(const matrix& matrix) const;
 
         T max_in_row(size_t row) const;
@@ -93,27 +80,17 @@ namespace zimat {
         T max_in_col(size_t col) const;
         T min_in_col(size_t col) const;
 
-        size_t count(const T& value) const;
-
         
 
         // getters
-        [[deprecated("Use rows() instead")]]
         size_t get_rows() const;
-
-        [[deprecated("Use cols() instead")]]
         size_t get_cols() const;
-
         std::vector<T> get_row(size_t row) const;
         std::vector<T> get_col(size_t col) const;
         size_t cols() const;
         size_t rows() const;
-
-        [[deprecated("Use data() instead")]]
         const std::vector<T>& get_data() const;
         const std::vector<T>& data() const;
-
-        [[deprecated("Use base_numeric() instead")]]
         size_t get_base_numeric() const;
         size_t base_numeric() const;
 
@@ -150,29 +127,14 @@ namespace zimat {
         return data_[index];
     }
 
+
     template <typename T>
-    void matrix<T>::resize(size_t rows, size_t cols, size_t base_numeric) {
-        if (cols != 0 && rows > data_.max_size() / cols) {
-            throw std::length_error("Matrix dimensions are too large");
-        }
-
-        std::vector<T> new_data(rows * cols);
-
-        const size_t copy_rows = std::min(rows_, rows);
-        const size_t copy_cols = std::min(cols_, cols);
-
-        for (size_t row = 0; row < copy_rows; ++row) {
-            for (size_t col = 0; col < copy_cols; ++col) {
-                new_data[row * cols + col] = data_[row * cols_ + col];
-            }
-        }
-
-        data_.swap(new_data);
+    void matrix<T>::resize(size_t rows, size_t cols, size_t base_numeric){
         rows_ = rows;
         cols_ = cols;
-        base_numeric_ = base_numeric;
+        data_.resize(rows * cols);
+        base_numeric_ = base_numeric;  
     }
-
 
     template <typename T>
     size_t matrix<T>::get_rows() const {
