@@ -90,6 +90,7 @@ int main() {
         {7, 8}
     };
 
+    print_matrix(-b, "-b");
     print_matrix(b + c, "B + C");
     print_matrix(c - b, "C - B");
     print_matrix(b * c, "B * C");
