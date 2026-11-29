@@ -96,9 +96,11 @@ int main() {
     print_matrix(b * 3, "B * 3");
     print_matrix(c / 2, "C / 2");
 
-    // 5. Транспонирование: t() и transpose() — одинаковые операции
+    // 5. Трансформации матриц:  транспонирование: t() и transpose() — одинаковые операции; swap_rows(), swap_cols()
     print_matrix(a.t(), "A.t()");
     print_matrix(a.transpose(), "A.transpose()");
+    print_matrix(a.swap_cols(1, 2), "A.swap_cols(1,2)");
+    print_matrix(a.swap_rows(1, 2), "A.swap_rows(1,2)");
 
     // 6. Линейная алгебра
     const zimat::matrix<int> square{

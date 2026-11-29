@@ -13,7 +13,7 @@
 
 
 #include "ops/arithmetic.hpp" // IWYU pragma: export
-#include "ops/transpose.hpp"  // IWYU pragma: export
+#include "ops/transform.hpp"  // IWYU pragma: export
 #include "ops/predicates.hpp" // IWYU pragma: export
 #include "ops/statistics.hpp" // IWYU pragma: export
 

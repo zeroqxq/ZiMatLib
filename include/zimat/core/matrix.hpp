@@ -52,6 +52,8 @@ namespace zimat {
         matrix& operator+=(const matrix& other);
         matrix& operator-=(const matrix& other);
         matrix& operator*=(const T& scalar);
+        matrix& swap_rows(size_t i, size_t j);
+        matrix& swap_cols(size_t i, size_t j);
 
         // bool methods
         bool empty() const;
