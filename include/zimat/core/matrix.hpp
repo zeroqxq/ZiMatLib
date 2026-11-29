@@ -44,6 +44,7 @@ namespace zimat {
         matrix transpose() const;
         matrix operator+(const matrix & other) const;
         matrix operator-(const matrix & other) const;
+        matrix operator-() const;
         matrix operator*(const matrix & other) const;
         matrix operator*(const T& other) const;
         matrix operator/(const T& other) const;

@@ -49,6 +49,18 @@ namespace zimat {
         return temp;
     }
 
+    template <typename T>
+    inline matrix<T> matrix<T>::operator-() const
+    {
+        matrix<T> result = *this;
+
+        for (size_t i = 0; i < result.data_.size(); ++i) {
+            result.data_[i] = -result.data_[i];
+        }
+
+        return result;
+    }
+
 
     template <typename T>
     inline matrix<T> matrix<T>::operator*(const matrix<T> & other) const
