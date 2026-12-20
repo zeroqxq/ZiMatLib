@@ -46,13 +46,14 @@ namespace zimat {
         matrix operator-(const matrix & other) const;
         matrix operator-() const;
         matrix operator*(const matrix & other) const;
-        matrix operator*(const T& other) const;
-        matrix operator/(const T& other) const;
+        matrix operator*(const T& scalar) const;
+        matrix operator/(const T& scalar) const;
         bool operator==(const matrix<T>& other) const;
         bool operator!=(const matrix<T>& other) const;
         matrix& operator+=(const matrix& other);
         matrix& operator-=(const matrix& other);
         matrix& operator*=(const T& scalar);
+        matrix& operator/=(const T& scalar);
         matrix& swap_rows(size_t i, size_t j);
         matrix& swap_cols(size_t i, size_t j);
 

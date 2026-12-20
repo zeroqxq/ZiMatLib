@@ -63,7 +63,7 @@ namespace zimat {
                     throw std::overflow_error("Matrix negation overflow");
                 }
             }
-            
+
             result.data_[i] = -result.data_[i];
         }
 
@@ -99,13 +99,13 @@ namespace zimat {
 
 
     template <typename T>
-    inline matrix<T> matrix<T>::operator*(const T& other) const
+    inline matrix<T> matrix<T>::operator*(const T& scalar) const
     {
 
-        matrix<T> temp(this->rows_, this->cols_, this->base_numeric_);
+        matrix<T> temp(rows_, cols_, base_numeric_);
 
         for (size_t i = 0; i < temp.data_.size(); ++i){
-            temp.data_[i] = this->data_[i] * other;
+            temp.data_[i] = this->data_[i] * scalar;
         }
 
         return temp;
@@ -113,15 +113,15 @@ namespace zimat {
 
 
     template <typename T>
-    inline matrix<T> matrix<T>::operator/(const T& other) const {
-        if (other == T{}) {
+    inline matrix<T> matrix<T>::operator/(const T& scalar) const {
+        if (scalar == T{}) {
             throw std::domain_error("Division by zero");
         }
         
         matrix<T> temp(this->rows_, this->cols_, this->base_numeric_);
 
         for (size_t i = 0; i < temp.data_.size(); ++i){
-            temp.data_[i] = this->data_[i] / other;
+            temp.data_[i] = this->data_[i] / scalar;
         }
 
         return temp;
@@ -181,6 +181,18 @@ namespace zimat {
     matrix<T>& matrix<T>::operator*=(const T& scalar) {
         for (auto& value : data_) {
             value *= scalar;
+        }
+
+        return *this;
+    }
+
+    template <typename T>
+    matrix<T>& matrix<T>::operator/=(const T& scalar) {
+        if (scalar == T{}) {
+            throw std::domain_error("Division by zero");
+        }
+        for (auto& value : data_) {
+            value /= scalar;
         }
 
         return *this;
