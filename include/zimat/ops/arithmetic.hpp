@@ -61,8 +61,9 @@ namespace zimat {
             if constexpr (std::is_integral_v<T> && std::is_signed_v<T>) {
                 if (result.data_[i] < -std::numeric_limits<T>::max()) {
                     throw std::overflow_error("Matrix negation overflow");
+                }
             }
-        }
+            
             result.data_[i] = -result.data_[i];
         }
 
