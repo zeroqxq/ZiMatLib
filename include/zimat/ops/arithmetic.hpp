@@ -59,10 +59,11 @@ namespace zimat {
         for (size_t i = 0; i < result.data_.size(); ++i) {
             // fix int error BUG-001
             if constexpr (std::is_integral_v<T> && std::is_signed_v<T>) {
-                if (result.data_[i] < -std::numeric_limits<T>::max()) {
+                if (result.data_[i] == std::numeric_limits<T>::min()) {
                     throw std::overflow_error("Matrix negation overflow");
+                }
             }
-        }
+
             result.data_[i] = -result.data_[i];
         }
 
@@ -98,13 +99,13 @@ namespace zimat {
 
 
     template <typename T>
-    inline matrix<T> matrix<T>::operator*(const T& other) const
+    inline matrix<T> matrix<T>::operator*(const T& scalar) const
     {
 
-        matrix<T> temp(this->rows_, this->cols_, this->base_numeric_);
+        matrix<T> temp(rows_, cols_, base_numeric_);
 
         for (size_t i = 0; i < temp.data_.size(); ++i){
-            temp.data_[i] = this->data_[i] * other;
+            temp.data_[i] = this->data_[i] * scalar;
         }
 
         return temp;
@@ -112,15 +113,21 @@ namespace zimat {
 
 
     template <typename T>
-    inline matrix<T> matrix<T>::operator/(const T& other) const {
-        if (other == T{}) {
+    inline matrix<T> matrix<T>::operator/(const T& scalar) const {
+        if (scalar == T{}) {
             throw std::domain_error("Division by zero");
         }
         
         matrix<T> temp(this->rows_, this->cols_, this->base_numeric_);
 
-        for (size_t i = 0; i < temp.data_.size(); ++i){
-            temp.data_[i] = this->data_[i] / other;
+        for (size_t i = 0; i < temp.data_.size(); ++i)  {
+            // fixed a bug similar to BUG-001
+            if constexpr (std::is_integral_v<T> and std::is_signed_v<T>) {
+                if (scalar == -1 and data_[i] == std::numeric_limits<T>::min()) {
+                    throw std::overflow_error("Matrix negation overflow");  
+                }
+            }
+            temp.data_[i] = this->data_[i] / scalar;
         }
 
         return temp;
@@ -177,9 +184,31 @@ namespace zimat {
     }
 
     template <typename T>
-    matrix<T>& matrix<T>::operator*=(const T& scalar) {
+    matrix<T>& matrix<T>::operator*=(const T scalar) {
         for (auto& value : data_) {
             value *= scalar;
+        }
+        
+
+        return *this;
+    }
+
+    template <typename T>
+    matrix<T>& matrix<T>::operator/=(const T scalar) {
+        if (scalar == T{}) {
+            throw std::domain_error("Division by zero");
+        }
+
+        for (size_t i = 0; i < data_.size(); ++i) {
+            if constexpr (std::is_integral_v<T> and std::is_signed_v<T>) {
+                if (scalar == -1 and data_[i] == std::numeric_limits<T>::min()) {
+                    throw std::overflow_error("Matrix negation overflow");  
+                }
+            }
+        }
+        
+        for (auto& value : data_) {
+            value /= scalar;
         }
 
         return *this;
