@@ -178,7 +178,7 @@ namespace zimat {
     }
 
     template <typename T>
-    matrix<T>& matrix<T>::operator*=(const T& scalar) {
+    matrix<T>& matrix<T>::operator*=(const T scalar) {
         for (auto& value : data_) {
             value *= scalar;
         }
@@ -187,7 +187,7 @@ namespace zimat {
     }
 
     template <typename T>
-    matrix<T>& matrix<T>::operator/=(const T& scalar) {
+    matrix<T>& matrix<T>::operator/=(const T scalar) {
         if (scalar == T{}) {
             throw std::domain_error("Division by zero");
         }
