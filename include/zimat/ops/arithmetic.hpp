@@ -59,7 +59,7 @@ namespace zimat {
         for (size_t i = 0; i < result.data_.size(); ++i) {
             // fix int error BUG-001
             if constexpr (std::is_integral_v<T> && std::is_signed_v<T>) {
-                if (result.data_[i] < -std::numeric_limits<T>::max()) {
+                if (result.data_[i] == std::numeric_limits<T>::min()) {
                     throw std::overflow_error("Matrix negation overflow");
                 }
             }
@@ -120,7 +120,13 @@ namespace zimat {
         
         matrix<T> temp(this->rows_, this->cols_, this->base_numeric_);
 
-        for (size_t i = 0; i < temp.data_.size(); ++i){
+        for (size_t i = 0; i < temp.data_.size(); ++i)  {
+            // fixed a bug similar to BUG-001
+            if constexpr (std::is_integral_v<T> and std::is_signed_v<T>) {
+                if (scalar == -1 and data_[i] == std::numeric_limits<T>::min()) {
+                    throw std::overflow_error("Matrix negation overflow");  
+                }
+            }
             temp.data_[i] = this->data_[i] / scalar;
         }
 
@@ -182,6 +188,7 @@ namespace zimat {
         for (auto& value : data_) {
             value *= scalar;
         }
+        
 
         return *this;
     }
@@ -191,6 +198,15 @@ namespace zimat {
         if (scalar == T{}) {
             throw std::domain_error("Division by zero");
         }
+
+        for (size_t i = 0; i < data_.size(); ++i) {
+            if constexpr (std::is_integral_v<T> and std::is_signed_v<T>) {
+                if (scalar == -1 and data_[i] == std::numeric_limits<T>::min()) {
+                    throw std::overflow_error("Matrix negation overflow");  
+                }
+            }
+        }
+        
         for (auto& value : data_) {
             value /= scalar;
         }
