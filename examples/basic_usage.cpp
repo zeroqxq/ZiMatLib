@@ -95,6 +95,7 @@ int main() {
     print_matrix(c - b, "C - B");
     print_matrix(b * c, "B * C");
     print_matrix(b * 3, "B * 3");
+    print_matrix(3 * b, "3 * B");
     print_matrix(c / 2, "C / 2");
 
     // 5. Трансформации матриц:  транспонирование: t() и transpose() — одинаковые операции; swap_rows(), swap_cols()

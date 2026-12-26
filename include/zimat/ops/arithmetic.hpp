@@ -111,6 +111,11 @@ namespace zimat {
         return temp;
     }
 
+    template <typename T>
+    inline matrix<T> operator*(const T& scalar, const matrix<T>& m) {
+        return m * scalar;
+    }
+
 
     template <typename T>
     inline matrix<T> matrix<T>::operator/(const T& scalar) const {
