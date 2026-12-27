@@ -43,22 +43,27 @@ namespace zimat {
         // ops
         matrix t() const;
         matrix transpose() const;
+
         matrix operator+(const matrix & other) const;
+        matrix& operator+=(const matrix& other);
+
         matrix operator-(const matrix & other) const;
+        matrix& operator-=(const matrix& other);
         matrix operator-() const;
+
         matrix operator*(const matrix & other) const;
 
         template<typename S, std::enable_if_t<std::is_arithmetic_v<S>, int> = 0>
         matrix<std::common_type_t<T,S>> operator*(const S& scalar) const;
+        
+        matrix& operator*=(const T scalar);
 
+        template<typename S, std::enable_if_t<std::is_arithmetic_v<S>, int> = 0>
+        matrix<std::common_type_t<T,S>> operator/(const S& scalar) const;
+        matrix& operator/=(const T scalar);
 
-        matrix operator/(const T& scalar) const;
         bool operator==(const matrix<T>& other) const;
         bool operator!=(const matrix<T>& other) const;
-        matrix& operator+=(const matrix& other);
-        matrix& operator-=(const matrix& other);
-        matrix& operator*=(const T scalar);
-        matrix& operator/=(const T scalar);
         matrix& swap_rows(size_t i, size_t j);
         matrix& swap_cols(size_t i, size_t j);
 
