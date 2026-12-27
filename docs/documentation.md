@@ -475,8 +475,13 @@ cmake --build build
 
 - [`include/zimat/zimat.hpp`](../include/zimat/zimat.hpp) — зонтичный заголовок, подключающий интерфейс библиотеки.
 - [`include/zimat/core/matrix.hpp`](../include/zimat/core/matrix.hpp) — класс матрицы, конструкторы, индексация, размеры, данные и изменение содержимого.
-- [`include/zimat/ops/arithmetic.hpp`](../include/zimat/ops/arithmetic.hpp) — арифметические операторы.
-- [`include/zimat/ops/transpose.hpp`](../include/zimat/ops/transpose.hpp) — транспонирование.
+- [`include/zimat/ops/arithmetic.hpp`](../include/zimat/ops/arithmetic.hpp) — зонтичный заголовок для арифметики и сравнений.
+  - [`arithmetic/addition.hpp`](../include/zimat/ops/arithmetic/addition.hpp) — сложение (`+`, `+=`).
+  - [`arithmetic/subtraction.hpp`](../include/zimat/ops/arithmetic/subtraction.hpp) — вычитание (`-`, `-=`) и унарный минус.
+  - [`arithmetic/multiplication.hpp`](../include/zimat/ops/arithmetic/multiplication.hpp) — матричное умножение и умножение на скаляр (`*`, `*=`).
+  - [`arithmetic/division.hpp`](../include/zimat/ops/arithmetic/division.hpp) — деление на скаляр (`/`, `/=`).
+  - [`comparison.hpp`](../include/zimat/ops/comparison.hpp) — сравнение матриц (`==`, `!=`).
+- [`include/zimat/ops/transform.hpp`](../include/zimat/ops/transform.hpp) — транспонирование, перестановка строк и столбцов.
 - [`include/zimat/ops/predicates.hpp`](../include/zimat/ops/predicates.hpp) — проверки пустоты, нулевых элементов и свойств квадратных матриц.
 - [`include/zimat/ops/statistics.hpp`](../include/zimat/ops/statistics.hpp) — сумма, минимум и максимум.
 - [`include/zimat/linalg/determinant.hpp`](../include/zimat/linalg/determinant.hpp) — определитель для поддерживаемых размеров.
