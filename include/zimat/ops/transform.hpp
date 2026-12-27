@@ -1,7 +1,6 @@
 #pragma once
 #include "../core/matrix.hpp"
 #include <cstddef>
-#include <vector>
 
 namespace zimat {
     template<typename T>

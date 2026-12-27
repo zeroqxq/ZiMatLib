@@ -9,7 +9,7 @@
 namespace zimat {
 
     template <typename T>
-    inline matrix<T> matrix<T>::operator+(const matrix<T> & other) const
+    matrix<T> matrix<T>::operator+(const matrix<T> & other) const
     {
 
         if (this->rows_ != other.rows_ or this->cols_ != other.cols_) {
@@ -31,7 +31,7 @@ namespace zimat {
 
 
     template <typename T>
-    inline matrix<T> matrix<T>::operator-(const matrix<T> & other) const
+    matrix<T> matrix<T>::operator-(const matrix<T> & other) const
     {
 
         if (this->rows_ != other.rows_ or this->cols_ != other.cols_) {
@@ -52,12 +52,11 @@ namespace zimat {
     }
 
     template <typename T>
-    inline matrix<T> matrix<T>::operator-() const
+    matrix<T> matrix<T>::operator-() const
     {
         matrix<T> result = *this;
 
         for (size_t i = 0; i < result.data_.size(); ++i) {
-            // fix int error BUG-001
             if constexpr (std::is_integral_v<T> && std::is_signed_v<T>) {
                 if (result.data_[i] == std::numeric_limits<T>::min()) {
                     throw std::overflow_error("Matrix negation overflow");
@@ -72,7 +71,7 @@ namespace zimat {
 
 
     template <typename T>
-    inline matrix<T> matrix<T>::operator*(const matrix<T> & other) const
+    matrix<T> matrix<T>::operator*(const matrix<T> & other) const
     {
 
         if (this->cols_ != other.rows_) {
@@ -99,26 +98,32 @@ namespace zimat {
 
 
     template <typename T>
-    inline matrix<T> matrix<T>::operator*(const T& scalar) const
+    template <typename S, std::enable_if_t<std::is_arithmetic_v<S>, int>>
+    matrix<std::common_type_t<T,S>> matrix<T>::operator*(const S& scalar) const
     {
+        using R = std::common_type_t<T,S>;
 
-        matrix<T> temp(rows_, cols_, base_numeric_);
+        matrix<R> temp(rows_, cols_, base_numeric_);
 
-        for (size_t i = 0; i < temp.data_.size(); ++i){
-            temp.data_[i] = this->data_[i] * scalar;
+        for (size_t i = 0; i < rows_; ++i){
+            for (size_t j = 0; j < cols_; ++j) {
+                size_t row = i + base_numeric_;
+                size_t col = j + base_numeric_;
+                temp(row,col) = (*this)(row,col) * scalar;
+            }
         }
 
         return temp;
     }
 
-    template <typename T>
-    inline matrix<T> operator*(const std::enable_if_t<true, T>& scalar, const matrix<T>& m) {
+    template <typename S, typename T, std::enable_if_t<std::is_arithmetic_v<S>, int> = 0>
+    matrix<std::common_type_t<T,S>> operator*(const S& scalar, const matrix<T>& m) {
         return m * scalar;
     }
 
 
     template <typename T>
-    inline matrix<T> matrix<T>::operator/(const T& scalar) const {
+    matrix<T> matrix<T>::operator/(const T& scalar) const {
         if (scalar == T{}) {
             throw std::domain_error("Division by zero");
         }

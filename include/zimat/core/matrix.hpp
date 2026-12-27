@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <stdexcept>
 #include <initializer_list>
+#include <type_traits>
 
 namespace zimat {
 
@@ -46,7 +47,11 @@ namespace zimat {
         matrix operator-(const matrix & other) const;
         matrix operator-() const;
         matrix operator*(const matrix & other) const;
-        matrix operator*(const T& scalar) const;
+
+        template<typename S, std::enable_if_t<std::is_arithmetic_v<S>, int> = 0>
+        matrix<std::common_type_t<T,S>> operator*(const S& scalar) const;
+
+
         matrix operator/(const T& scalar) const;
         bool operator==(const matrix<T>& other) const;
         bool operator!=(const matrix<T>& other) const;
