@@ -1,7 +1,7 @@
 #pragma once
 #include "../../core/matrix.hpp"
+#include "../../detail/checked_arithmetic.hpp"
 #include <cstddef>
-#include <limits>
 #include <stdexcept>
 #include <type_traits>
 
@@ -23,11 +23,7 @@ namespace zimat {
             for (size_t j = 0; j < cols_; ++j) {
                 size_t row = i + base_numeric_;
                 size_t col = j + base_numeric_;
-                if constexpr (std::is_integral_v<R> and std::is_signed_v<R>) {
-                    if (scalar == -1 and (*this)(row,col) == std::numeric_limits<R>::min()) {
-                        throw std::overflow_error("Matrix negation overflow");
-                    }
-                }
+                detail::check_div<R>((*this)(row,col), scalar);
                 temp(row,col) = (*this)(row,col) / scalar;
             }
         }
@@ -42,11 +38,7 @@ namespace zimat {
         }
 
         for (size_t i = 0; i < data_.size(); ++i) {
-            if constexpr (std::is_integral_v<T> and std::is_signed_v<T>) {
-                if (scalar == -1 and data_[i] == std::numeric_limits<T>::min()) {
-                    throw std::overflow_error("Matrix negation overflow");
-                }
-            }
+            detail::check_div(data_[i], scalar);
         }
 
         for (auto& value : data_) {
