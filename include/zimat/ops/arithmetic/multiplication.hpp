@@ -1,5 +1,6 @@
 #pragma once
 #include "../../core/matrix.hpp"
+#include "../../detail/checked_arithmetic.hpp"
 #include <cstddef>
 #include <stdexcept>
 #include <type_traits>
@@ -10,21 +11,27 @@ namespace zimat {
     matrix<T> matrix<T>::operator*(const matrix<T> & other) const
     {
 
-        if (this->cols_ != other.rows_) {
+        if (cols_ != other.rows_) {
             throw std::invalid_argument("Invalid matrix dimensions for multiplication");
         }
 
-        matrix<T> temp(this->rows_, other.cols_, this->base_numeric_);
+        matrix<T> temp(rows_, other.cols_, base_numeric_);
 
-        for (size_t i = 0; i < this->rows_; ++i) {
+        for (size_t i = 0; i < rows_; ++i) {
             for (size_t j = 0; j < other.cols_; ++j) {
                 T sum = T{};
 
-                for (size_t k = 0; k < this->cols_; ++k) {
-                    sum += this->data_[i * this->cols_ + k] * other.data_[k * other.cols_ + j];
+                for (size_t k = 0; k < cols_; ++k) {
+                    const T& left = data_[i * cols_ + k];
+                    const T& right = other.data_[k * other.cols_ + j];
+
+                    const T product = detail::checked_mul(left, right);
+                    sum = detail::checked_add(sum, product);
                 }
 
                 temp.data_[i * other.cols_ + j] = sum;
+
+                
             }
         }
 
@@ -43,6 +50,7 @@ namespace zimat {
             for (size_t j = 0; j < cols_; ++j) {
                 size_t row = i + base_numeric_;
                 size_t col = j + base_numeric_;
+                detail::check_mul<R>((*this)(row,col), scalar);
                 temp(row,col) = (*this)(row,col) * scalar;
             }
         }
@@ -57,6 +65,10 @@ namespace zimat {
 
     template <typename T>
     matrix<T>& matrix<T>::operator*=(const T scalar) {
+        for (size_t i = 0; i < data_.size(); ++i) {
+            detail::check_mul(data_[i], scalar);
+        }
+        
         for (auto& value : data_) {
             value *= scalar;
         }
