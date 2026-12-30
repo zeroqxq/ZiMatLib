@@ -1,17 +1,15 @@
 #pragma once
 #include "../../core/matrix.hpp"
+#include "../../detail/checked_arithmetic.hpp"
 #include <cstddef>
-#include <limits>
 #include <stdexcept>
-#include <type_traits>
-
 namespace zimat {
 
     template <typename T>
     matrix<T> matrix<T>::operator-(const matrix<T> & other) const
     {
 
-        if (this->rows_ != other.rows_ or this->cols_ != other.cols_) {
+        if (rows_ != other.rows_ or cols_ != other.cols_) {
             throw std::invalid_argument("Matrix dimensions must match");
         }
 
@@ -19,10 +17,11 @@ namespace zimat {
             throw std::invalid_argument("Matrix index bases must match");
         }
 
-        matrix<T> temp(this->rows_, this->cols_, this->base_numeric_);
+        matrix<T> temp(rows_, cols_, base_numeric_);
 
         for (size_t i = 0; i < temp.data_.size(); ++i) {
-            temp.data_[i] = this->data_[i] - other.data_[i];
+            detail::check_sub(data_[i], other.data_[i]);
+            temp.data_[i] = data_[i] - other.data_[i];
         }
         return temp;
     }
@@ -33,12 +32,7 @@ namespace zimat {
         matrix<T> result = *this;
 
         for (size_t i = 0; i < result.data_.size(); ++i) {
-            if constexpr (std::is_integral_v<T> && std::is_signed_v<T>) {
-                if (result.data_[i] == std::numeric_limits<T>::min()) {
-                    throw std::overflow_error("Matrix negation overflow");
-                }
-            }
-
+            detail::check_negate(result.data_[i]);        
             result.data_[i] = -result.data_[i];
         }
 
@@ -53,6 +47,10 @@ namespace zimat {
 
         if (rows_ != other.rows_ || cols_ != other.cols_) {
             throw std::invalid_argument("Matrix dimensions must match");
+        }
+
+        for (size_t i = 0; i < data_.size(); ++i) {
+            detail::check_sub(data_[i], other.data_[i]);
         }
 
         for (size_t i = 0; i < data_.size(); ++i) {

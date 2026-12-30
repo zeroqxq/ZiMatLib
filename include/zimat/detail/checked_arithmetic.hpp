@@ -7,7 +7,7 @@ namespace zimat::detail {
 
     // MUL CHECKS
     template<typename T>
-    void check_mul(T a, T b) {
+    void check_mul(const T& a, const T& b) {
         if constexpr (std::is_integral_v<T> and std::is_signed_v<T>) {
             constexpr T min = std::numeric_limits<T>::min();
             constexpr T max = std::numeric_limits<T>::max();
@@ -22,14 +22,14 @@ namespace zimat::detail {
     }
 
     template<typename T>
-    T checked_mul(T a, T b) {
+    T checked_mul(const T& a, const T& b) {
         check_mul(a, b);
         return a * b;
     }
 
     // DIV CHECKS
     template<typename T>
-    void check_div(T a, T b) {
+    void check_div(const T& a, const T& b) {
         if (b == T{}) {
             throw std::domain_error("Division by zero");
         }
@@ -44,14 +44,14 @@ namespace zimat::detail {
     }
 
     template<typename T>
-    T checked_div(T a, T b) {
+    T checked_div(const T& a, const T& b) {
         check_div(a, b);
         return a / b;
     }
 
     // ADD CHECKS
     template<typename T>
-    void check_add(T a, T b) {
+    void check_add(const T& a, const T& b) {
         if constexpr (std::is_integral_v<T> and std::is_signed_v<T>) {
             constexpr T min = std::numeric_limits<T>::min();
             constexpr T max = std::numeric_limits<T>::max();
@@ -64,14 +64,14 @@ namespace zimat::detail {
     }
 
     template<typename T>
-    T checked_add(T a, T b) {
+    T checked_add(const T& a, const T& b) {
         check_add(a, b);
         return a + b;
     }
 
     // SUB CHECKS
     template<typename T>
-    void check_sub(T a, T b) {
+    void check_sub(const T& a, const T& b) {
         if constexpr (std::is_integral_v<T> and std::is_signed_v<T>) {
             constexpr T min = std::numeric_limits<T>::min();
             constexpr T max = std::numeric_limits<T>::max();
@@ -84,14 +84,14 @@ namespace zimat::detail {
     }
 
     template<typename T>
-    T checked_sub(T a, T b) {
+    T checked_sub(const T& a, const T& b) {
         check_sub(a, b);
         return a - b;
     }
 
     // NEGATE CHECKS
     template<typename T>
-    void check_negate(T a) {
+    void check_negate(const T& a) {
         if constexpr (std::is_integral_v<T> and std::is_signed_v<T>) {
             if (a == std::numeric_limits<T>::min()) {
                 throw std::overflow_error("Matrix negation overflow");
@@ -100,7 +100,7 @@ namespace zimat::detail {
     }
 
     template<typename T>
-    T checked_negate(T a) {
+    T checked_negate(const T& a) {
         check_negate(a);
         return -a;
     }
