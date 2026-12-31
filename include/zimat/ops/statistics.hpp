@@ -1,6 +1,8 @@
 #pragma once
 #include "../core/matrix.hpp"
+#include "../detail/checked_arithmetic.hpp"
 #include <numeric>
+#include <cstddef>
 #include <stdexcept>
 #include <algorithm>
 
@@ -8,7 +10,12 @@ namespace zimat {
     
     template<typename T>
     T matrix<T>::sum() const {
-        return std::accumulate(data_.begin(), data_.end(), T{});
+        return std::accumulate(
+            data_.begin(),
+            data_.end(),
+            T{},
+            detail::checked_add<T>
+        );
     }
 
     template<typename T>
