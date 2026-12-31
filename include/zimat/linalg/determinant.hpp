@@ -16,21 +16,21 @@ namespace zimat {
             return T{1};
         }
 
-        if (this->rows_ == 1 and this ->cols_ == 1){
+        if (rows_ == 1 and this ->cols_ == 1){
             return data_[0];
         }
-        else if (this->rows_ == 2 and this ->cols_ == 2) {
-            T det = this->data_[0] * this->data_[3] - this->data_[1] * this->data_[2];
+        else if (rows_ == 2 and this ->cols_ == 2) {
+            T det = data_[0] * data_[3] - data_[1] * data_[2];
             return det;
         }
-        else if (this->rows_ == 3 and this->cols_ == 3){
+        else if (rows_ == 3 and cols_ == 3){
             T det =
-            this->data_[0] * this->data_[4] * this->data_[8] +
-            this->data_[1] * this->data_[5] * this->data_[6] +
-            this->data_[2] * this->data_[3] * this->data_[7] -
-            this->data_[2] * this->data_[4] * this->data_[6] -
-            this->data_[1] * this->data_[3] * this->data_[8] -
-            this->data_[0] * this->data_[5] * this->data_[7];
+            data_[0] * data_[4] * data_[8] +
+            data_[1] * data_[5] * data_[6] +
+            data_[2] * data_[3] * data_[7] -
+            data_[2] * data_[4] * data_[6] -
+            data_[1] * data_[3] * data_[8] -
+            data_[0] * data_[5] * data_[7];
                 
             return det;
         
