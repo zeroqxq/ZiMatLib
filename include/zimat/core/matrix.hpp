@@ -5,6 +5,7 @@
 #include <stdexcept>
 #include <initializer_list>
 #include <type_traits>
+#include <limits>
 
 namespace zimat {
 
@@ -17,6 +18,8 @@ namespace zimat {
         size_t cols_ = 0;
         size_t base_numeric_ = 1;
         std::vector<T> data_;
+
+        void validate_shape(size_t rows, size_t cols, size_t base) const;
 
     public:
 
@@ -131,20 +134,38 @@ namespace zimat {
         // setters
         void set_base_numeric(size_t base_numeric);
 
-    };     
+    };
+
+    template<typename T>
+    void matrix<T>::validate_shape(size_t rows, size_t cols, size_t base) const {
+
+        // Проверка количества элементов
+        if (cols != 0 && rows > data_.max_size() / cols) {
+            throw std::length_error("Matrix dimensions are too large");
+        }
+
+        // Проверка базы индексации
+        const size_t extent = std::max(rows, cols);
+        constexpr size_t limit = std::numeric_limits<size_t>::max();
+
+        if (extent != 0 && base > limit - (extent - 1)) {
+            throw std::invalid_argument("Matrix index base is too large");
+        }
+    }
 
     template <typename T>
-    inline matrix<T>::matrix(size_t rows, size_t cols, size_t base_numeric){
+    inline matrix<T>::matrix(size_t rows, size_t cols, size_t base_numeric) {
+        validate_shape(rows, cols, base_numeric);
         rows_ = rows;
         cols_ = cols;
         data_.resize(rows * cols);
-        base_numeric_=base_numeric;
+        base_numeric_ = base_numeric;
     }
 
     template <typename T>
     T& matrix<T>::operator()(size_t rows, size_t cols){
-        if (rows < base_numeric_ or rows >= base_numeric_ + rows_ or cols < base_numeric_ or
-            cols >= base_numeric_ + cols_) {
+        if (rows < base_numeric_ || cols < base_numeric_ ||
+            rows - base_numeric_ >= rows_ || cols - base_numeric_ >= cols_) {
             throw std::out_of_range("Matrix index out of range");
         }
         auto index = (rows - base_numeric_) * cols_ + (cols - base_numeric_);
@@ -153,8 +174,8 @@ namespace zimat {
 
     template <typename T>
     const T& matrix<T>::operator()(size_t rows, size_t cols) const {
-        if (rows < base_numeric_ or rows >= base_numeric_ + rows_ or cols < base_numeric_ or
-            cols >= base_numeric_ + cols_) {
+        if (rows < base_numeric_ || cols < base_numeric_ ||
+            rows - base_numeric_ >= rows_ || cols - base_numeric_ >= cols_) {
             throw std::out_of_range("Matrix index out of range");
         }
         const auto index = (rows - base_numeric_) * cols_ + (cols - base_numeric_);
@@ -163,9 +184,7 @@ namespace zimat {
 
     template <typename T>
     void matrix<T>::resize(size_t rows, size_t cols, size_t base_numeric) {
-        if (cols != 0 && rows > data_.max_size() / cols) {
-            throw std::length_error("Matrix dimensions are too large");
-        }
+        validate_shape(rows, cols, base_numeric);
 
         std::vector<T> new_data(rows * cols);
 
@@ -234,6 +253,7 @@ namespace zimat {
     template <typename T>
     void matrix<T>::set_base_numeric(size_t base_numeric)
     {
+        validate_shape(rows_, cols_, base_numeric);
         base_numeric_ = base_numeric;
     }
 
@@ -258,7 +278,7 @@ namespace zimat {
     
     template <typename T>
     std::vector<T> matrix<T>::get_row(size_t row) const {
-        if (row < base_numeric_ || row >= rows_ + base_numeric_) {
+        if (row < base_numeric_ || row - base_numeric_ >= rows_) {
             throw std::out_of_range("Row index out of range");
         }
 
@@ -272,7 +292,7 @@ namespace zimat {
 
     template <typename T>
     std::vector<T> matrix<T>::get_col(size_t col) const {
-        if (col < base_numeric_ || col >= cols_ + base_numeric_) {
+        if (col < base_numeric_ || col - base_numeric_ >= cols_) {
             throw std::out_of_range("Column index out of range");
         }
 
@@ -340,6 +360,7 @@ namespace zimat {
             cols_ = values.begin()->size();
         }
 
+        validate_shape(rows_, cols_, base_numeric);
 
         base_numeric_ = base_numeric;
 
