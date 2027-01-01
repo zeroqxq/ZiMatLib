@@ -11,14 +11,14 @@ namespace zimat {
 
     template<typename T>
     bool matrix<T>::is_empty() const {
-        return this->empty();
+        return empty();
     }
 
 
     template<typename T>
     bool matrix<T>::is_zeros() const {
-        for (size_t i = 0; i < this->data_.size(); ++i) {
-            if (this->data_[i] != 0) {
+        for (size_t i = 0; i < data_.size(); ++i) {
+            if (data_[i] != 0) {
                 return false;
             }
         }
@@ -28,7 +28,7 @@ namespace zimat {
 
     template<typename T>
     bool matrix<T>::zeroqxq() const {
-        return this->is_zeros();
+        return is_zeros();
     }
 
     template<typename T>
@@ -73,7 +73,7 @@ namespace zimat {
 
     // template<typename T>
     // bool matrix<T>::is_symmetric() const {
-    //     return *this == this->transpose();
+    //     return *this == transpose();
     // }
     // Legacy; дольше , лишние выделения данных. Ниже оптималдьный метод
 
