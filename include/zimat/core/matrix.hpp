@@ -6,6 +6,7 @@
 #include <initializer_list>
 #include <type_traits>
 #include <limits>
+#include <utility>
 
 namespace zimat {
 
@@ -26,6 +27,9 @@ namespace zimat {
         // constructors
         matrix();
         matrix(size_t rows, size_t cols, size_t base_numeric = 1);
+        matrix(matrix&& other) noexcept;
+        matrix(const matrix& other) = default;
+
         matrix(
         std::initializer_list<std::initializer_list<T>> values,
         size_t base_numeric = 1
@@ -46,6 +50,9 @@ namespace zimat {
         // ops
         matrix t() const;
         matrix transpose() const;
+
+        matrix& operator=(const matrix& other) = default;
+        matrix& operator=(matrix&& other) noexcept;
 
         matrix operator+(const matrix & other) const;
         matrix& operator+=(const matrix& other);
@@ -109,7 +116,6 @@ namespace zimat {
 
         size_t count(const T& value) const;
 
-        
 
         // getters
         [[deprecated("Use rows() instead")]]
@@ -135,6 +141,26 @@ namespace zimat {
         void set_base_numeric(size_t base_numeric);
 
     };
+
+    template<typename T>
+    matrix<T>::matrix(matrix<T>&& other) noexcept {
+        *this = std::move(other);
+    }
+
+    template<typename T>
+    matrix<T>& matrix<T>::operator=(matrix<T>&& other) noexcept {
+        if (this == &other) {
+            return *this;
+        }
+
+        rows_ = std::exchange(other.rows_, 0);
+        cols_ = std::exchange(other.cols_, 0);
+        base_numeric_ = std::exchange(other.base_numeric_, 1);
+        data_ = std::move(other.data_);
+        other.data_.clear();
+
+        return *this;
+    }
 
     template<typename T>
     void matrix<T>::validate_shape(size_t rows, size_t cols, size_t base) const {
@@ -377,17 +403,5 @@ namespace zimat {
         }
 
     }
-    /*
-
-    values:
-        {1,2,3},
-        {2,3,4}
-
-    values.size = 2
-    values.begin()->size() = 3;
-    data_.size = 2*3 = 6
-
-    */
-
 }
 
