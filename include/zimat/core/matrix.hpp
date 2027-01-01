@@ -51,7 +51,7 @@ namespace zimat {
         matrix t() const;
         matrix transpose() const;
 
-        matrix& operator=(const matrix& other) = default;
+        matrix& operator=(const matrix& other);
         matrix& operator=(matrix&& other) noexcept;
 
         matrix operator+(const matrix & other) const;
@@ -145,6 +145,18 @@ namespace zimat {
     template<typename T>
     matrix<T>::matrix(matrix<T>&& other) noexcept {
         *this = std::move(other);
+    }
+
+    template<typename T>
+    matrix<T>& matrix<T>::operator=(const matrix<T>& other) {
+        if (this == &other) {
+            return *this;
+        }
+
+        matrix<T> copy(other);
+        *this = std::move(copy);
+
+        return *this;
     }
 
     template<typename T>
