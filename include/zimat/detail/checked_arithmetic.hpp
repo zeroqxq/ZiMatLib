@@ -19,6 +19,14 @@ namespace zimat::detail {
                 throw std::overflow_error("Matrix multiplication overflow");
             }
         }
+        else if constexpr (std::is_integral_v<T> and std::is_unsigned_v<T>) {
+            constexpr T max = std::numeric_limits<T>::max();
+
+            if (b != 0 && a > max / b) {
+                throw std::overflow_error("Matrix multiplication overflow");
+            }
+        }
+
     }
 
     template<typename T>
